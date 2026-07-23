@@ -1,0 +1,7 @@
+*.exe
+c2_server.py
+*.png
+*.bmp
+*.wav
+__pycache__/
+*.pyc
